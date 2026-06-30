@@ -1,0 +1,42 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-8.4.2, pluggy-1.6.0 -- C:\Python314\python.exe
+rootdir: E:\Github\Day24-Track02-Lab-Assignment\medviet-governance
+plugins: anyio-4.14.0, Faker-40.23.0, hydra-core-1.3.3, langsmith-0.8.9, typeguard-4.5.2
+collecting ... collected 34 items
+
+tests/test_api.py::test_health PASSED                                    [  2%]
+tests/test_api.py::TestRawEndpoint::test_admin_can_read_raw PASSED       [  5%]
+tests/test_api.py::TestRawEndpoint::test_ml_engineer_cannot_read_raw PASSED [  8%]
+tests/test_api.py::TestRawEndpoint::test_missing_token_returns_401 PASSED [ 11%]
+tests/test_api.py::TestRawEndpoint::test_invalid_token_returns_401 PASSED [ 14%]
+tests/test_api.py::TestAnonymizedEndpoint::test_ml_engineer_can_read_anonymized PASSED [ 17%]
+tests/test_api.py::TestAnonymizedEndpoint::test_admin_can_read_anonymized PASSED [ 20%]
+tests/test_api.py::TestAnonymizedEndpoint::test_data_analyst_cannot_read_anonymized PASSED [ 23%]
+tests/test_api.py::TestMetricsEndpoint::test_allowed_roles[token-alice] PASSED [ 26%]
+tests/test_api.py::TestMetricsEndpoint::test_allowed_roles[token-bob] PASSED [ 29%]
+tests/test_api.py::TestMetricsEndpoint::test_allowed_roles[token-carol] PASSED [ 32%]
+tests/test_api.py::TestMetricsEndpoint::test_intern_denied PASSED        [ 35%]
+tests/test_api.py::TestDeleteEndpoint::test_admin_can_delete PASSED      [ 38%]
+tests/test_api.py::TestDeleteEndpoint::test_ml_engineer_cannot_delete PASSED [ 41%]
+tests/test_encryption.py::test_roundtrip PASSED                          [ 44%]
+tests/test_encryption.py::test_unicode_roundtrip PASSED                  [ 47%]
+tests/test_encryption.py::test_envelope_uses_fresh_dek PASSED            [ 50%]
+tests/test_encryption.py::test_dek_is_encrypted_not_plaintext PASSED     [ 52%]
+tests/test_encryption.py::test_kek_persisted PASSED                      [ 55%]
+tests/test_encryption.py::test_encrypt_column PASSED                     [ 58%]
+tests/test_pii.py::TestPIIDetection::test_cccd_detected PASSED           [ 61%]
+tests/test_pii.py::TestPIIDetection::test_phone_detected PASSED          [ 64%]
+tests/test_pii.py::TestPIIDetection::test_email_detected PASSED          [ 67%]
+tests/test_pii.py::TestPIIDetection::test_person_detected PASSED         [ 70%]
+tests/test_pii.py::TestPIIDetection::test_detection_rate_above_95_percent PASSED [ 73%]
+tests/test_pii.py::TestAnonymization::test_pii_not_in_output PASSED      [ 76%]
+tests/test_pii.py::TestAnonymization::test_phone_not_in_output PASSED    [ 79%]
+tests/test_pii.py::TestAnonymization::test_non_pii_columns_unchanged PASSED [ 82%]
+tests/test_pii.py::TestAnonymizationStrategies::test_mask_strategy PASSED [ 85%]
+tests/test_pii.py::TestAnonymizationStrategies::test_hash_strategy PASSED [ 88%]
+tests/test_pii.py::TestAnonymizationStrategies::test_replace_strategy PASSED [ 91%]
+tests/test_validation.py::test_validate_anonymized_success PASSED        [ 94%]
+tests/test_validation.py::test_validate_detects_problems PASSED          [ 97%]
+tests/test_validation.py::test_build_expectation_suite SKIPPED (grea...) [100%]
+
+======================= 33 passed, 1 skipped in 13.97s ========================

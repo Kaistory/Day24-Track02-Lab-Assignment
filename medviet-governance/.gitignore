@@ -1,0 +1,30 @@
+# === Secrets / keys — TUYỆT ĐỐI KHÔNG commit ===
+.vault_key
+*.key
+*.pem
+.env
+.env.*
+
+# === Raw PII data — không nộp/không commit ===
+data/raw/*.csv
+!data/raw/.gitkeep
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# === Great Expectations / MLflow local artifacts ===
+gx/
+great_expectations/uncommitted/
+mlflow.db
+mlruns/
+
+# === OS / IDE ===
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
