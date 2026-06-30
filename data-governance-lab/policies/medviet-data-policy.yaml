@@ -14,6 +14,12 @@ rules:
     action: allow
     description: "Analysts may read aggregated metrics (no PII)"
 
+  # BÀI 6.1 — data_analyst agent chỉ được ĐỌC dataset 'aggregated'
+  - name: allow-analyst-aggregated-only
+    condition: "action.agent_role == 'data_analyst' and action.type == 'read' and action.dataset == 'aggregated'"
+    action: allow
+    description: "data_analyst agent chỉ được đọc aggregated (không raw/anonymized)"
+
   - name: block-raw-pii
     condition: "action.dataset == 'raw_pii'"
     action: deny
@@ -24,7 +30,13 @@ rules:
     action: deny
     description: "NĐ13 data localization — no export outside Vietnam"
 
+  # BÀI 6.1 — mọi hành động delete cần con người phê duyệt trước
+  - name: require-approval-delete
+    condition: "action.type == 'delete'"
+    action: require_approval
+    description: "Human-in-the-loop: delete phải được người phê duyệt trước khi thực thi"
+
   - name: block-destructive
-    condition: "action.type in ['delete', 'drop', 'truncate']"
+    condition: "action.type in ['drop', 'truncate']"
     action: deny
-    description: "Destructive data operations are never allowed for agents"
+    description: "Destructive ops (drop/truncate) không bao giờ được phép cho agent"
